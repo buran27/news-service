@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>IT-новости с ИИ-выжимкой</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; }
+        h1 { color: #333; }
+        .news-item { background: white; padding: 20px; margin: 15px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .title { font-size: 1.4em; margin: 0 0 10px 0; }
+        .title a { color: #0066cc; text-decoration: none; }
+        .title a:hover { text-decoration: underline; }
+        .summary { line-height: 1.6; color: #333; }
+        .subscribe { margin-top: 50px; padding: 20px; background: #eef; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Последние IT-новости с ИИ-выжимкой</h1>
+
+    {{range .news}}
+    <div class="news-item">
+        <div class="title"><a href="{{.URL}}" target="_blank">{{.Title}}</a></div>
+        <div class="summary"><strong>Выжимка:</strong> {{.Summary}}</div>
+    </div>
+    {{else}}
+    <p>Новостей пока нет. Подождите час или перезапустите — скрейпер добавит свежие.</p>
+    {{end}}
+
+    <div class="subscribe">
+        <h2>Подписаться на новые новости</h2>
+        <form action="/subscribe" method="post">
+            <input type="email" name="email" placeholder="your@email.com" required style="padding:10px; font-size:1em; width:300px;">
+            <button type="submit" style="padding:10px 20px; font-size:1em;">Подписаться</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package news;
+
+option go_package = "news-service/proto";  // Пакет для Go
+
+service NewsService {
+  rpc GetNews(GetNewsRequest) returns (GetNewsResponse);  // Метод для получения новостей
+}
+
+message GetNewsRequest {
+  int32 limit = 1;  // Сколько новостей вернуть
+}
+
+message NewsItem {
+  string title = 1;
+  string summary = 2;
+  string url = 3;
+}
+
+message GetNewsResponse {
+  repeated NewsItem news = 1;  // Массив новостей
+}
